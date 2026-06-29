@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mihayo — Curriculum Vitae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #07102B; --ink-2: #3C4B70; --muted: #7A89AF; --blue: #2354E6;
+  --border: rgba(7,16,43,.12); --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif; --mono: 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--body); color: var(--ink); background: #fff; padding: 48px; max-width: 760px; margin: 0 auto; line-height: 1.55; }
+h1 { font-family: var(--display); font-size: 32px; font-weight: 800; letter-spacing: -.03em; }
+.role { font-family: var(--mono); font-size: 13px; color: var(--blue); margin-top: 4px; letter-spacing: .02em; }
+.contact { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.print-btn { position: fixed; top: 20px; right: 20px; font-family: var(--display); font-weight: 700; font-size: 13px; background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 100px; cursor: pointer; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 26px; }
+section { margin-bottom: 26px; }
+h2 { font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+.item { margin-bottom: 16px; }
+.item:last-child { margin-bottom: 0; }
+.item-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.item-h h3 { font-family: var(--display); font-size: 15.5px; font-weight: 700; }
+.item-h .date { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.org { font-size: 13px; color: var(--ink-2); font-weight: 600; margin-top: 1px; }
+.item p { font-size: 13.5px; color: var(--ink-2); margin-top: 5px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-family: var(--mono); font-size: 11px; color: var(--ink-2); padding: 5px 11px; border: 1px solid var(--border); border-radius: 100px; }
+@media print {
+  .print-btn { display: none; }
+  body { padding: 0; }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+<header>
+  <h1>Mihayo</h1>
+  <div class="role">Software Engineer &amp; Founder, Outlink Binary</div>
+  <div class="contact">
+    <span>Dar es Salaam, Tanzania</span>
+    <span>hello@outlink.co.tz</span>
+    <span>outlink.co.tz</span>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p style="font-size:13.5px;color:var(--ink-2);">Computer Engineering student at DIT and founder of Outlink Binary — a BRELA-registered creative technology studio. I build full-stack software, design brand identities, and ship complete products from Dar es Salaam.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="item-h"><h3>Founder &amp; Lead Engineer — Outlink Binary</h3><span class="date">2024 — Present</span></div>
+    <div class="org">Dar es Salaam, Tanzania</div>
+    <p>Run a BRELA-registered creative technology studio delivering full-stack engineering and brand design for clients across Tanzania.</p>
+  </div>
+  <div class="item">
+    <div class="item-h"><h3>Freelance Software Engineer</h3><span class="date">2022 — Present</span></div>
+    <div class="org">Independent</div>
+    <p>Delivered corporate websites, a rental platform demo (StayLocal), and brand identity systems for local businesses.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="item-h"><h3>Bachelor in Computer Engineering</h3><span class="date">2023 — Present</span></div>
+    <div class="org">Dar es Salaam Institute of Technology (DIT)</div>
+    <p>2nd year — software engineering, embedded systems, networks, and database design.</p>
+  </div>
+  <div class="item">
+    <div class="item-h"><h3>Advanced Certificate of Secondary Education (PCM)</h3><span class="date">2019 — 2022</span></div>
+    <p>Physics, Chemistry, Mathematics.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="tags">
+    <span>React.js</span><span>Node.js</span><span>Express</span><span>Flutter</span>
+    <span>Dart</span><span>PostgreSQL</span><span>JavaScript</span><span>Python</span>
+    <span>Java</span><span>QGIS</span><span>UI/UX Design</span><span>Brand Design</span>
+    <span>Adobe Illustrator</span>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="item-h"><h3>StayLocal</h3></div>
+    <p>Full-stack rental platform for Tanzania — property verification, landlord dashboard, admin panel, mobile money integration.</p>
+  </div>
+  <div class="item">
+    <div class="item-h"><h3>Sondrich Limited</h3></div>
+    <p>6-page corporate website for a premium aluminium windows &amp; doors company.</p>
+  </div>
+  <div class="item">
+    <div class="item-h"><h3>Outlink Binary</h3></div>
+    <p>Full brand identity and corporate website for my own studio, including a 30-page brand document.</p>
+  </div>
+</section>
+
+</body>
+</html>

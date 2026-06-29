@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mihayo — Software Engineer & Creative Founder</title>
+<meta name="description" content="Software Engineer and founder of Outlink Binary. I build products from Dar es Salaam.">
+<script>if(localStorage.getItem('mihayo-theme')!=='light')document.documentElement.setAttribute('data-theme','dark');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   MIHAYO PORTFOLIO v4 — Blue palette · Space Grotesk
+   Palette: EEF2FF surface · 060C22 midnight · 2354E6 blue
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --bg:       #EEF2FF;
+  --surface:  #FFFFFF;
+  --mid:      #060C22;
+  --mid-2:    #0D1840;
+  --mid-3:    #162350;
+  --blue:     #2354E6;
+  --blue-hi:  #5B8BF8;
+  --blue-dim: rgba(35,84,230,.11);
+  --ink:      #07102B;
+  --ink-2:    #3C4B70;
+  --muted:    #7A89AF;
+  --border:   rgba(7,16,43,.08);
+  --border-d: rgba(255,255,255,.09);
+  --display:  'Space Grotesk', sans-serif;
+  --body:     'Inter', sans-serif;
+  --mono:     'IBM Plex Mono', monospace;
+  --ease:     cubic-bezier(.16,1,.3,1);
+  --ease-in:  cubic-bezier(.4,0,1,1);
+  --sh:       0 2px 24px rgba(7,16,43,.07);
+  --sh-lg:    0 20px 60px rgba(7,16,43,.13);
+  --nav-bg:   rgba(238,242,255,.93);
+  --cursor:   rgba(7,16,43,.25);
+  --gold:     #F2A93B;
+  --gold-hi:  #FFC74D;
+}
+
+html[data-theme="dark"] {
+  --bg:       #0A0E1F;
+  --surface:  #131829;
+  --mid:      #050810;
+  --mid-2:    #0A0F22;
+  --mid-3:    #10182F;
+  --blue:     #5B8BF8;
+  --blue-hi:  #88B3FF;
+  --blue-dim: rgba(91,139,248,.16);
+  --ink:      #EEF2FF;
+  --ink-2:    #AEB9DE;
+  --muted:    #717EA6;
+  --border:   rgba(255,255,255,.09);
+  --border-d: rgba(255,255,255,.09);
+  --sh:       0 2px 24px rgba(0,0,0,.4);
+  --sh-lg:    0 20px 60px rgba(0,0,0,.5);
+  --nav-bg:   rgba(10,14,31,.85);
+  --cursor:   rgba(238,242,255,.3);
+  --gold:     #FFC74D;
+  --gold-hi:  #FFD773;
+}
+html { transition: background-color .35s var(--ease); }
+body::after { /* film grain — keeps flat gradients from feeling synthetic */
+  content: ''; position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  opacity: .035; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--body); color: var(--ink);
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, var(--blue-dim), transparent 60%), var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased; cursor: none; overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+p { line-height: 1.68; color: var(--ink-2); }
+button { cursor: none; font-family: inherit; }
+
+/* ═══ CURSOR ════════════════════════════════════════════ */
+.cr-ring {
+  width: 32px; height: 32px; border: 1.5px solid var(--cursor);
+  border-radius: 50%; position: fixed; inset: 0 auto auto 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .22s var(--ease), height .22s var(--ease),
+              background .22s, border-color .22s;
+  will-change: transform;
+}
+.cr-ring.hov { width: 48px; height: 48px; background: var(--blue-dim); border-color: var(--blue); }
+.cr-ring.click { transform: translate(-50%,-50%) scale(.75); }
+.cr-dot {
+  width: 5px; height: 5px; background: var(--blue); border-radius: 50%;
+  position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%); transition: transform .08s;
+}
+
+/* ═══ NAV ═══════════════════════════════════════════════ */
+nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; padding: 20px 0;
+  transition: background .3s var(--ease), box-shadow .3s, padding .3s;
+}
+nav.stuck {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  padding: 13px 0;
+  box-shadow: 0 1px 0 var(--border);
+}
+.nw { max-width: 1100px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.025em; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: pulse 2.4s ease-in-out infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.6)} }
+.nl { display: flex; gap: 26px; }
+.nl a { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .10em; text-transform: uppercase; color: var(--muted); position: relative; padding-bottom: 3px; transition: color .2s; }
+.nl a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 1.5px; background: var(--blue); transition: width .3s var(--ease); }
+.nl a:hover { color: var(--ink); }
+.nl a:hover::after, .nl a.active::after { width: 100%; }
+.n-cta { font-family: var(--display); font-size: 14px; font-weight: 700; padding: 10px 22px; background: var(--blue); color: #fff; border-radius: 100px; transition: transform .22s var(--ease), background .2s, box-shadow .2s; box-shadow: 0 4px 16px rgba(35,84,230,.3); }
+.n-cta:hover { transform: translateY(-2px); background: #1a3ed4; box-shadow: 0 8px 24px rgba(35,84,230,.4); }
+.bg-btn { display: none; width: 38px; height: 38px; background: transparent; border: 1.5px solid var(--border); border-radius: 9px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: opacity .2s; }
+.bg-btn span { display: block; width: 16px; height: 1.5px; background: var(--ink); transition: transform .25s; }
+.bg-btn.hide { opacity: 0; pointer-events: none; }
+
+/* theme toggle */
+.theme-btn { width: 38px; height: 38px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color .22s, transform .22s var(--ease); position: relative; overflow: hidden; }
+.theme-btn:hover { border-color: var(--blue); transform: translateY(-2px); }
+.theme-btn svg { width: 17px; height: 17px; stroke: var(--ink); fill: none; stroke-width: 1.8; position: absolute; transition: opacity .25s var(--ease), transform .35s var(--ease); }
+.theme-btn .ic-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-btn .ic-moon { opacity: 0; transform: rotate(-60deg) scale(.4); }
+html[data-theme="dark"] .theme-btn .ic-sun { opacity: 0; transform: rotate(60deg) scale(.4); }
+html[data-theme="dark"] .theme-btn .ic-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+.mob-m { position: fixed; inset: 0; background: var(--bg); z-index: 150; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; transform: translateX(100%); transition: transform .4s var(--ease); }
+.mob-m.open { transform: none; }
+.mob-m a { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--ink); }
+.mob-m a:hover { color: var(--blue); }
+.mob-x { position: absolute; top: 22px; right: 24px; background: transparent; border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 14px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--muted); }
+@media (max-width: 860px) { .nl, .n-cta { display: none; } .bg-btn { display: flex; } }
+
+/* ═══ HERO ══════════════════════════════════════════════ */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; }
+.hw { max-width: 1100px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 1fr 360px; gap: 60px; align-items: center; }
+
+/* cascade-in animations (pure CSS, fire on load) */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.h-tag { animation: fadeUp .6s var(--ease) .05s both; }
+.h-head { animation: fadeUp .7s var(--ease) .18s both; }
+.h-sub  { animation: fadeUp .7s var(--ease) .32s both; }
+.h-btns { animation: fadeUp .7s var(--ease) .44s both; }
+.h-meta { animation: fadeUp .7s var(--ease) .55s both; }
+.h-photo { animation: fadeUp .8s var(--ease) .25s both; }
+
+.h-tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 100px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--ink-2);
+  margin-bottom: 22px; box-shadow: var(--sh);
+}
+.h-tag .live { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: pulse 2.2s ease-in-out infinite; }
+
+/* gradient name */
+.h-head {
+  font-family: var(--display); font-size: clamp(46px, 7.2vw, 84px);
+  font-weight: 800; letter-spacing: -.04em; line-height: .94; margin-bottom: 20px; color: var(--ink);
+}
+.h-head .gname {
+  background: linear-gradient(120deg, var(--blue) 0%, #5B8BF8 45%, #88B3FF 70%, var(--blue) 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gshift 5s ease-in-out infinite;
+}
+@keyframes gshift { 0%,100%{background-position:0% center} 50%{background-position:100% center} }
+
+.h-sub { font-size: 17px; font-weight: 450; max-width: 420px; margin-bottom: 32px; color: var(--ink-2); line-height: 1.65; }
+.h-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 14.5px; font-weight: 700; padding: 13px 24px; background: var(--blue); color: #fff; border-radius: 100px; transition: transform .22s var(--ease), background .2s, box-shadow .2s; box-shadow: 0 4px 14px rgba(35,84,230,.3); position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 48%, transparent 66%); transform: translateX(-130%); transition: transform .55s var(--ease); }
+.btn-primary:hover::before { transform: translateX(130%); }
+.btn-primary:hover { transform: translateY(-2px); background: #1a3ed4; box-shadow: 0 8px 22px rgba(35,84,230,.42); }
+.n-cta, .wa-btn { position: relative; overflow: hidden; isolation: isolate; }
+.n-cta::before, .wa-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 48%, transparent 66%); transform: translateX(-130%); transition: transform .55s var(--ease); }
+.n-cta:hover::before, .wa-btn:hover::before { transform: translateX(130%); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 14.5px; font-weight: 600; padding: 12px 22px; background: transparent; color: var(--ink); border: 1.5px solid var(--border); border-radius: 100px; transition: transform .22s var(--ease), border-color .2s; }
+.btn-secondary:hover { transform: translateY(-2px); border-color: var(--ink); }
+.h-meta { display: flex; flex-wrap: wrap; gap: 9px; }
+.h-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 100px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); box-shadow: var(--sh); }
+.h-pill svg { width: 13px; height: 13px; stroke: var(--muted); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+/* photo section */
+.photo-wrap { position: relative; perspective: 1200px; }
+.photo-box {
+  width: 100%; aspect-ratio: 3/4; border-radius: 24px; overflow: hidden;
+  position: relative; box-shadow: var(--sh-lg); border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(155deg, var(--mid) 0%, var(--mid-2) 45%, var(--mid-3) 100%);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  transform-style: preserve-3d; will-change: transform;
+}
+.photo-box::before { /* inner glows */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 25% 20%, rgba(91,139,248,.22), transparent 55%),
+              radial-gradient(ellipse at 80% 75%, rgba(242,169,59,.16), transparent 50%);
+}
+.photo-box::after { /* dot texture */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.photo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+/* floating chips */
+.fc { position: absolute; background: linear-gradient(135deg, var(--blue) 0%, #1a3ed4 100%); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 9px 12px; box-shadow: 0 10px 28px rgba(35,84,230,.38); z-index: 2; transition: transform .25s var(--ease); }
+.fc.a { top: -10px; left: -12px; transform: rotate(-3deg); }
+.fc.b { bottom: -10px; right: -12px; transform: rotate(2deg); }
+.fc.a:hover { transform: rotate(-3deg) translateY(-3px); }
+.fc.b:hover { transform: rotate(2deg) translateY(-3px); }
+.fc-l { font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 2px; }
+.fc-v { font-family: var(--display); font-size: 12.5px; font-weight: 700; color: #fff; }
+.fc-s { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-family: var(--mono); font-size: 9px; color: rgba(255,255,255,.7); }
+.fc-s::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+@media (max-width: 900px) { .hw { grid-template-columns: 1fr; } .photo-wrap { max-width: 300px; } .hero { padding-top: 110px; } }
+
+/* ═══ MARQUEE ════════════════════════════════════════════ */
+.marq { background: var(--mid); padding: 14px 0; overflow: hidden; position: relative; }
+.marq::before, .marq::after { content: ''; position: absolute; top: 0; bottom: 0; width: 90px; z-index: 2; pointer-events: none; }
+.marq::before { left: 0; background: linear-gradient(90deg, var(--mid), transparent); }
+.marq::after { right: 0; background: linear-gradient(-90deg, var(--mid), transparent); }
+.marq-t { display: flex; gap: 0; white-space: nowrap; animation: marqslide 32s linear infinite; }
+.marq-i { display: inline-flex; align-items: center; gap: 16px; padding: 0 26px; font-family: var(--mono); font-size: 13px; font-weight: 500; color: rgba(255,255,255,.45); }
+.marq-i .d { width: 4px; height: 4px; border-radius: 50%; background: var(--blue-hi); }
+.marq-i:nth-child(even) .d { background: var(--gold); }
+@keyframes marqslide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ═══ SECTIONS SHARED ════════════════════════════════════ */
+.sec { padding: 96px 0; }
+.sec.pale { background: var(--surface); }
+.sec.dark { background: var(--mid); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); display: block; margin-bottom: 10px; }
+.eyebrow.d { color: var(--blue-hi); }
+.s-h { font-family: var(--display); font-size: clamp(30px, 4vw, 48px); font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: .97; margin-bottom: 14px; }
+.s-h.d { color: #F0F4FF; }
+.s-p { font-size: 16px; max-width: 520px; color: var(--ink-2); }
+.s-p.d { color: rgba(240,244,255,.5); }
+.shd { margin-bottom: 52px; }
+.shd.c { text-align: center; }
+.shd.c .s-p { margin: 0 auto; }
+
+/* ═══ SCROLL REVEAL ══════════════════════════════════════ */
+.ap { opacity: 0; transform: translateY(20px); transition: opacity .72s var(--ease), transform .72s var(--ease); }
+.ap.in { opacity: 1; transform: none; }
+.ag > * { opacity: 0; transform: translateY(16px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+.ag.in > * { opacity: 1; transform: none; }
+.ag.in > *:nth-child(1){transition-delay:.04s} .ag.in > *:nth-child(2){transition-delay:.09s}
+.ag.in > *:nth-child(3){transition-delay:.14s} .ag.in > *:nth-child(4){transition-delay:.19s}
+.ag.in > *:nth-child(5){transition-delay:.24s} .ag.in > *:nth-child(6){transition-delay:.29s}
+.sl { transform: translateX(-28px); } .sl.in { transform: none; }
+.sr { transform: translateX(28px); } .sr.in { transform: none; }
+
+/* ═══ ABOUT ══════════════════════════════════════════════ */
+.about-g { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+.vc-stack { display: flex; flex-direction: column; gap: 11px; }
+.vc {
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 18px 20px; display: flex; align-items: flex-start; gap: 13px;
+  transition: box-shadow .25s, transform .25s var(--ease), border-color .25s;
+}
+.vc:hover { box-shadow: var(--sh-lg); transform: translateY(-2px); border-color: rgba(35,84,230,.2); }
+.vi { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.vi svg { width: 19px; height: 19px; stroke-width: 1.8; }
+.vc h4 { font-family: var(--display); font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.vc p { font-size: 13.5px; color: var(--ink-2); }
+
+.about-right .a-bio { font-size: 16.5px; font-weight: 500; color: var(--ink); line-height: 1.72; margin-bottom: 14px; }
+.about-right .a-bio-2 { font-size: 15px; color: var(--ink-2); margin-bottom: 26px; }
+.stats { display: flex; gap: 22px; flex-wrap: wrap; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; margin-bottom: 26px; }
+.st .n { font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -.025em; }
+.st .n sup { font-size: 16px; color: var(--gold); }
+.st .l { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+@media(max-width:860px){ .about-g{grid-template-columns:1fr;} }
+
+/* ═══ SERVICES (bento) ═══════════════════════════════════ */
+.svc-g { display: grid; grid-template-columns: repeat(3,1fr); grid-auto-rows: minmax(150px,auto); grid-auto-flow: dense; gap: 12px; }
+.sc {
+  background: rgba(255,255,255,.055); border: 1px solid var(--border-d); border-radius: 16px;
+  padding: 22px 20px; position: relative; overflow: hidden;
+  transition: background .25s, transform .25s var(--ease);
+  /* glow */
+  --gx: 50%; --gy: 50%;
+}
+.sc::before { /* spotlight glow */
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(180px circle at var(--gx) var(--gy), rgba(91,139,248,.14), transparent 100%);
+  opacity: 0; transition: opacity .35s;
+}
+.sc:hover { background: rgba(255,255,255,.09); transform: translateY(-2px); }
+.sc:hover::before { opacity: 1; }
+.si { width: 42px; height: 42px; border-radius: 10px; background: rgba(91,139,248,.15); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.si svg { width: 20px; height: 20px; stroke: var(--blue-hi); fill: none; stroke-width: 1.8; }
+.sc h3 { font-family: var(--display); font-size: 15.5px; font-weight: 700; color: #F0F4FF; margin-bottom: 6px; }
+.sc p { font-size: 13px; color: rgba(240,244,255,.48); line-height: 1.6; }
+
+/* featured bento cell — visual instead of icon */
+.sc.featured { grid-column: span 2; grid-row: span 2; padding: 0; display: flex; flex-direction: column; }
+.sc-visual {
+  flex: 1; min-height: 160px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, rgba(91,139,248,.16) 0%, rgba(242,169,59,.08) 100%);
+}
+.sc-visual::after { /* dot texture, consistent with hero photo treatment */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.sc-visual svg { position: relative; z-index: 1; width: 86%; max-width: 280px; height: auto; }
+.sc.featured .sc-body { padding: 20px 24px 24px; }
+.sc.featured h3 { font-size: 18px; }
+.sc.featured p { font-size: 13.5px; }
+@media(max-width:860px){ .svc-g{grid-template-columns:1fr 1fr;} .sc.featured{grid-column:span 2;} }
+@media(max-width:560px){ .svc-g{grid-template-columns:1fr;} .sc.featured{grid-column:span 1;grid-row:span 1;} }
+
+/* services header portrait — stands apart from the cards */
+.svc-shd { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.svc-portrait { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; transform: rotate(-3deg); }
+.svc-portrait-ring { width: 80px; height: 80px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, var(--blue) 0%, var(--gold) 100%); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.svc-portrait-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #0A0E22; }
+.svc-portrait-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); white-space: nowrap; }
+@media(max-width:560px){ .svc-shd{align-items:flex-start;} .svc-portrait{flex-direction:row;transform:rotate(-2deg);} }
+
+/* ═══ PROJECTS ═══════════════════════════════════════════ */
+.proj-list { display: flex; flex-direction: column; gap: 2px; }
+.pr {
+  display: grid; grid-template-columns: 420px 1fr; align-items: center; gap: 0;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden;
+  transition: box-shadow .3s, transform .3s var(--ease);
+  /* glow effect */
+  --gx: 50%; --gy: 50%;
+  position: relative;
+  margin-bottom: 18px;
+}
+.pr:hover { box-shadow: var(--sh-lg); transform: translateY(-4px); }
+.pr.rev { grid-template-columns: 1fr 420px; }
+.pr.rev .pv { order: 2; }
+.pr.rev .pc { order: 1; }
+
+/* project visual */
+.pv {
+  height: 340px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.pv.v1 { background: linear-gradient(155deg, #060E28 0%, #0F1E48 50%, #162A68 100%); }
+.pv.v2 { background: linear-gradient(155deg, #0A0E22 0%, #141C3D 50%, #1E2856 100%); }
+.pv.v3 { background: linear-gradient(155deg, #060C20 0%, #0C1538 50%, #101D52 100%); }
+.pv::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 25%, rgba(91,139,248,.22), transparent 55%),
+              radial-gradient(ellipse at 75% 75%, rgba(35,84,230,.16), transparent 50%);
+}
+.pv::after { /* dot texture */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.pv-icon { position: relative; z-index: 1; opacity: .13; }
+.pv-icon svg { width: 80px; height: 80px; stroke-width: 1; }
+.pv-num { position: absolute; bottom: 10px; right: 16px; font-family: var(--display); font-size: 80px; font-weight: 800; color: #fff; opacity: .05; line-height: 1; letter-spacing: -.04em; }
+.pv-cat { position: absolute; top: 16px; left: 16px; z-index: 2; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: 7px; }
+.pv-st { position: absolute; top: 16px; right: 16px; z-index: 2; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: 7px; background: rgba(0,0,0,.3); color: rgba(255,255,255,.55); }
+
+/* project content */
+.pc { padding: 38px 42px; }
+.pc h3 { font-family: var(--display); font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); margin-bottom: 10px; }
+.pc p { font-size: 15px; max-width: 360px; margin-bottom: 18px; }
+.ptags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+.ptags span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; letter-spacing: .03em; transition: border-color .2s, color .2s; }
+.pr:hover .ptags span { border-color: var(--gold); color: var(--ink); }
+.p-links { display: flex; gap: 14px; }
+.p-link { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); display: inline-flex; align-items: center; gap: 5px; transition: color .2s; }
+.p-link:hover { color: var(--ink); }
+.p-link svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+@media(max-width:900px){
+  .pr, .pr.rev { grid-template-columns: 1fr; }
+  .pr.rev .pv, .pr.rev .pc { order: initial; }
+  .pv { height: 220px; }
+  .pc { padding: 26px 24px; }
+}
+
+/* ═══ CV / RESUME ════════════════════════════════════════ */
+.cv-g { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
+.tl { position: relative; padding-left: 26px; }
+.tl::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1.5px; background: var(--border); }
+.tl-i { position: relative; padding-bottom: 28px; }
+.tl-i:last-child { padding-bottom: 0; }
+.tl-i::before { content: ''; position: absolute; left: -26px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--blue); }
+.tl-i .tl-date { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 5px; display: block; }
+.tl-i h4 { font-family: var(--display); font-size: 16.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.tl-i .tl-org { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 7px; display: block; }
+.tl-i p { font-size: 14px; color: var(--ink-2); max-width: 460px; }
+.tl-cat { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--ink); text-transform: uppercase; margin: 0 0 16px; opacity: .55; }
+.tl-block + .tl-block { margin-top: 12px; }
+
+.cv-side { background: var(--surface); border: 1.5px solid var(--border); border-radius: 20px; padding: 30px 28px; box-shadow: var(--sh); }
+.cv-side h4 { font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.cv-skills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 26px; }
+.cv-skills span { font-family: var(--mono); font-size: 11px; color: var(--ink-2); padding: 6px 12px; border: 1px solid var(--border); border-radius: 100px; background: var(--bg); transition: border-color .2s; }
+.cv-skills span:hover { border-color: var(--gold); }
+.cv-dl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-family: var(--display); font-size: 14.5px; font-weight: 700; padding: 13px 20px; background: var(--blue); color: #fff; border-radius: 100px; transition: transform .22s var(--ease), background .2s, box-shadow .2s; box-shadow: 0 4px 14px rgba(35,84,230,.3); }
+.cv-dl:hover { transform: translateY(-2px); background: #1a3ed4; }
+.cv-dl svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.cv-note { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; margin-top: 12px; }
+@media(max-width:860px){ .cv-g { grid-template-columns: 1fr; } }
+
+/* ═══ FAQ ════════════════════════════════════════════════ */
+.faq-l { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.fi { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--sh); }
+.fq { width: 100%; background: transparent; border: none; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-family: var(--display); font-size: 15.5px; font-weight: 700; color: var(--ink); text-align: left; transition: color .2s; }
+.fq:hover { color: var(--blue); }
+.fq-arr { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .32s var(--ease), background .22s; }
+.fq-arr svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 2.5; transition: stroke .2s; }
+.fi.open .fq { color: var(--blue); }
+.fi.open .fq-arr { transform: rotate(180deg); background: var(--blue-dim); }
+.fi.open .fq-arr svg { stroke: var(--blue); }
+.fa { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
+.fa-in { padding: 0 22px 18px; font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+
+/* ═══ CONTACT ════════════════════════════════════════════ */
+.c-panel {
+  background: var(--mid); border-radius: 28px; padding: 80px 48px; position: relative; overflow: hidden;
+}
+.c-panel::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 15% 85%, rgba(35,84,230,.22), transparent 55%),
+              radial-gradient(ellipse at 85% 15%, rgba(91,139,248,.16), transparent 50%);
+}
+.c-panel::after { /* dots */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.c-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; text-align: center; }
+.c-inner .s-h { font-size: clamp(36px, 5.5vw, 58px); margin-bottom: 14px; }
+.c-inner .s-p { margin: 0 auto 34px; }
+.c-email { display: inline-flex; align-items: center; gap: 10px; font-family: var(--body); font-size: clamp(14px, 2.2vw, 19px); font-weight: 600; color: #F0F4FF; padding: 15px 24px; border: 1.5px solid rgba(255,255,255,.14); border-radius: 100px; background: rgba(255,255,255,.06); margin-bottom: 22px; transition: border-color .22s, background .22s, transform .22s var(--ease); }
+.c-email:hover { border-color: var(--blue-hi); background: rgba(91,139,248,.12); transform: translateY(-2px); }
+.c-email svg { width: 20px; height: 20px; stroke: var(--blue-hi); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+.c-soc { display: flex; justify-content: center; gap: 10px; margin-bottom: 26px; }
+.cs { width: 46px; height: 46px; background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.10); border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s, transform .22s var(--ease); }
+.cs:hover { background: rgba(91,139,248,.18); border-color: var(--blue-hi); transform: translateY(-3px); }
+.cs svg { width: 18px; height: 18px; stroke: rgba(255,255,255,.6); fill: none; stroke-width: 1.8; transition: stroke .2s; }
+.cs:hover svg { stroke: #F0F4FF; }
+.wa-btn { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-size: 14.5px; font-weight: 700; padding: 14px 26px; background: var(--blue); color: #fff; border-radius: 100px; transition: transform .22s var(--ease), background .2s, box-shadow .2s; box-shadow: 0 4px 16px rgba(35,84,230,.35); }
+.wa-btn:hover { transform: translateY(-2px); background: #1a3ed4; box-shadow: 0 8px 24px rgba(35,84,230,.45); }
+.wa-btn svg { width: 18px; height: 18px; fill: #fff; }
+@media(max-width:680px){ .c-panel{padding:48px 24px;} }
+
+/* ═══ FOOTER ══════════════════════════════════════════════ */
+footer { padding: 26px 0; }
+.fw { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer p { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+footer a { color: var(--blue); transition: color .2s; }
+footer a:hover { color: var(--ink); }
+.fsoc { display: flex; gap: 8px; }
+.fsoc a { width: 34px; height: 34px; border: 1.5px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: border-color .2s; }
+.fsoc a:hover { border-color: var(--blue); }
+.fsoc svg { width: 14px; height: 14px; stroke: var(--muted); fill: none; stroke-width: 1.8; transition: stroke .2s; }
+.fsoc a:hover svg { stroke: var(--blue); }
+
+/* ═══ BACK TO TOP ════════════════════════════════════════ */
+.btt { position: fixed; right: 22px; bottom: 22px; z-index: 88; width: 44px; height: 44px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--sh); opacity: 0; pointer-events: none; transition: opacity .3s, transform .22s var(--ease); }
+.btt.show { opacity: 1; pointer-events: auto; }
+.btt:hover { transform: translateY(-3px); }
+.btt svg { width: 16px; height: 16px; stroke: var(--ink); fill: none; stroke-width: 2.2; }
+
+/* ═══ DOT FIELD BACKGROUND (dark mode only) ═════════════ */
+.dot-field-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
+html[data-theme="dark"] .dot-field-bg { opacity: 1; }
+.dot-field-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+@media(max-width:600px){ .sec{padding:60px 0;} .h-head{font-size:38px;} }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+@media (hover: none), (pointer: coarse) { .cr-ring, .cr-dot { display: none; } body, button { cursor: auto; } }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cr-ring" id="crR"></div>
+<div class="cr-dot" id="crD"></div>
+
+<!-- DOT FIELD BACKGROUND (dark mode) -->
+<div class="dot-field-bg" id="dotFieldBg"><canvas id="dfCanvas"></canvas></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nw">
+    <a href="#hero" class="brand"><span class="brand-dot"></span>Mihayo.</a>
+    <div class="nl">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#cv">CV</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+      <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="#contact" class="n-cta">Hire Me</a>
+    <button class="bg-btn" id="bgr" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-m" id="mobm">
+  <button class="mob-x" id="mobx">✕ Close</button>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#cv">CV</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hw">
+    <div>
+      <div class="h-tag">
+        <span class="live"></span>Available for projects
+      </div>
+      <h1 class="h-head">Hi, I'm<br><span class="gname">Mihayo</span>.<br>I build things.</h1>
+      <p class="h-sub">Computer Engineering student at DIT and founder of Outlink Binary — I engineer software and design brands from Dar es Salaam.</p>
+      <div class="h-btns">
+        <a href="#projects" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          View My Work
+        </a>
+        <a href="#contact" class="btn-secondary">Get In Touch</a>
+      </div>
+      <div class="h-meta">
+        <span class="h-pill">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0Z"/></svg>
+          Dar es Salaam, Tanzania
+        </span>
+        <span class="h-pill">
+          <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          DIT · Computer Engineering
+        </span>
+        <span class="h-pill">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Outlink Binary
+        </span>
+      </div>
+    </div>
+
+    <div class="photo-wrap h-photo">
+      <div class="photo-box">
+        <img src="IMG/me-photo.jpg" alt="Mihayo">
+      </div>
+      <div class="fc a">
+        <div class="fc-l">Studio</div>
+        <div class="fc-v">Outlink Binary</div>
+        <div class="fc-s">BRELA Registered</div>
+      </div>
+      <div class="fc b">
+        <div class="fc-l">Year</div>
+        <div class="fc-v">DIT · 2nd Year</div>
+        <div class="fc-s">Computer Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq">
+  <div class="marq-t">
+    <span class="marq-i">React.js <span class="d"></span></span>
+    <span class="marq-i">Flutter <span class="d"></span></span>
+    <span class="marq-i">Node.js <span class="d"></span></span>
+    <span class="marq-i">PostgreSQL <span class="d"></span></span>
+    <span class="marq-i">JavaScript <span class="d"></span></span>
+    <span class="marq-i">Dart <span class="d"></span></span>
+    <span class="marq-i">Java <span class="d"></span></span>
+    <span class="marq-i">Python <span class="d"></span></span>
+    <span class="marq-i">Brand Design <span class="d"></span></span>
+    <span class="marq-i">QGIS <span class="d"></span></span>
+    <span class="marq-i">UI / UX <span class="d"></span></span>
+    <span class="marq-i">Adobe Illustrator <span class="d"></span></span>
+    <span class="marq-i">React.js <span class="d"></span></span>
+    <span class="marq-i">Flutter <span class="d"></span></span>
+    <span class="marq-i">Node.js <span class="d"></span></span>
+    <span class="marq-i">PostgreSQL <span class="d"></span></span>
+    <span class="marq-i">JavaScript <span class="d"></span></span>
+    <span class="marq-i">Dart <span class="d"></span></span>
+    <span class="marq-i">Java <span class="d"></span></span>
+    <span class="marq-i">Python <span class="d"></span></span>
+    <span class="marq-i">Brand Design <span class="d"></span></span>
+    <span class="marq-i">QGIS <span class="d"></span></span>
+    <span class="marq-i">UI / UX <span class="d"></span></span>
+    <span class="marq-i">Adobe Illustrator <span class="d"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec pale" id="about">
+  <div class="wrap">
+    <div class="about-g">
+      <!-- value props -->
+      <div class="vc-stack ap sl">
+        <div class="vc">
+          <div class="vi" style="background:var(--blue-dim);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div><h4>Full-Stack Engineering</h4><p>From schema to UI — I own the whole product.</p></div>
+        </div>
+        <div class="vc">
+          <div class="vi" style="background:rgba(91,139,248,.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#5B8BF8"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+          </div>
+          <div><h4>Brand & Design</h4><p>Identity systems that represent you, not templates.</p></div>
+        </div>
+        <div class="vc">
+          <div class="vi" style="background:rgba(34,197,94,.10);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22C55E"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/></svg>
+          </div>
+          <div><h4>Reliable Delivery</h4><p>Scope, timeline, build, handover — every project.</p></div>
+        </div>
+        <div class="vc">
+          <div class="vi" style="background:rgba(168,85,247,.10);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A855F7"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20A15 15 0 0 1 12 2z"/></svg>
+          </div>
+          <div><h4>Built for Tanzania</h4><p>Mobile money, Swahili UX, and low-bandwidth contexts.</p></div>
+        </div>
+      </div>
+
+      <!-- bio -->
+      <div class="about-right ap sr">
+        <span class="eyebrow">About Me</span>
+        <h2 class="s-h" style="margin-bottom:18px;">Building at<br>the intersection.</h2>
+        <p class="a-bio">I'm a Computer Engineering student at DIT and the founder of Outlink Binary — a BRELA-registered creative technology studio in Dar es Salaam.</p>
+        <p class="a-bio-2" style="margin-top:12px;">I build full-stack, design the brand, and ship the product. Engineering precision meets creative execution — that's the space I work in.</p>
+        <div class="stats ag">
+          <div class="st"><div class="n">2<sup>nd</sup></div><div class="l">Year at DIT</div></div>
+          <div class="st"><div class="n">3<sup>+</sup></div><div class="l">Projects delivered</div></div>
+          <div class="st"><div class="n">2<sup>+</sup></div><div class="l">Clients served</div></div>
+        </div>
+        <a href="#contact" class="btn-primary" style="width:fit-content;">Work With Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec dark" id="services">
+  <div class="wrap">
+    <div class="shd ap svc-shd">
+      <div class="svc-shd-text">
+        <span class="eyebrow d">Services</span>
+        <h2 class="s-h d">What I offer.</h2>
+        <p class="s-p d">Through Outlink Binary — engineering and design in one place.</p>
+      </div>
+      <div class="svc-portrait">
+        <div class="svc-portrait-ring"><img src="IMG/me-photo.jpg" alt="Mihayo"></div>
+        <span class="svc-portrait-tag">Mihayo · Founder</span>
+      </div>
+    </div>
+    <div class="svc-g ag">
+      <div class="sc featured">
+        <div class="sc-visual">
+          <svg viewBox="0 0 200 130" fill="none">
+            <rect x="10" y="8" width="180" height="114" rx="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+            <circle cx="26" cy="24" r="3.5" fill="#5B8BF8"/>
+            <circle cx="38" cy="24" r="3.5" fill="#F2A93B"/>
+            <circle cx="50" cy="24" r="3.5" fill="rgba(255,255,255,.3)"/>
+            <line x1="26" y1="46" x2="118" y2="46" stroke="#5B8BF8" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="60" x2="160" y2="60" stroke="rgba(255,255,255,.28)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="74" x2="92" y2="74" stroke="#F2A93B" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="88" x2="140" y2="88" stroke="rgba(255,255,255,.28)" stroke-width="4" stroke-linecap="round"/>
+            <rect x="26" y="100" width="52" height="14" rx="7" fill="#5B8BF8"/>
+          </svg>
+        </div>
+        <div class="sc-body">
+          <h3>Web Development</h3>
+          <p>React, Node.js, full-stack platforms and landing pages.</p>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Mobile Apps</h3>
+        <p>Cross-platform apps built with Flutter and Dart.</p>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg></div>
+        <h3>Brand Identity</h3>
+        <p>Logo, color system, typography, and brand documents.</p>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>UI/UX Design</h3>
+        <p>Wireframes, prototypes, and polished final interfaces.</p>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <h3>Software Architecture</h3>
+        <p>System design, API structure, and database schemas.</p>
+      </div>
+      <div class="sc">
+        <div class="si"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></div>
+        <h3>IT Support</h3>
+        <p>Domain, hosting, cPanel, email, and business IT setup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="shd ap">
+      <span class="eyebrow">Selected Work</span>
+      <h2 class="s-h">Projects.</h2>
+      <p class="s-p">Delivered products — platforms, websites, and brand identities.</p>
+    </div>
+    <div class="proj-list">
+
+      <!-- StayLocal -->
+      <div class="pr ap">
+        <div class="pv v1">
+          <div class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="pv-num">01</span>
+          <span class="pv-cat" style="background:rgba(91,139,248,.2);color:#A8C4FF;">Platform · Web</span>
+          <span class="pv-st">Demo Built</span>
+        </div>
+        <div class="pc">
+          <h3>StayLocal</h3>
+          <p>Full-stack rental platform for Tanzania — property verification, landlord dashboard, admin panel, and mobile money integration.</p>
+          <div class="ptags"><span>React</span><span>Node.js</span><span>Express</span><span>Mobile Money</span></div>
+          <div class="p-links">
+            <a href="#" class="p-link"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Repo</a>
+            <a href="#" class="p-link"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sondrich -->
+      <div class="pr rev ap">
+        <div class="pv v2">
+          <div class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v16M16 4v16M2 12h20"/></svg></div>
+          <span class="pv-num">02</span>
+          <span class="pv-cat" style="background:rgba(91,139,248,.18);color:#A8C4FF;">Web · Client</span>
+          <span class="pv-st">Delivered</span>
+        </div>
+        <div class="pc">
+          <h3>Sondrich Limited</h3>
+          <p>6-page corporate website for a premium aluminium windows & doors company — animated product catalogue, hover window mechanics, WhatsApp integration.</p>
+          <div class="ptags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Animations</span></div>
+          <div class="p-links">
+            <a href="https://sondrich.co.tz" target="_blank" rel="noopener" class="p-link"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>sondrich.co.tz</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outlink Binary -->
+      <div class="pr ap">
+        <div class="pv v3">
+          <div class="pv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <span class="pv-num">03</span>
+          <span class="pv-cat" style="background:rgba(91,139,248,.18);color:#A8C4FF;">Brand · Studio</span>
+          <span class="pv-st">Live</span>
+        </div>
+        <div class="pc">
+          <h3>Outlink Binary</h3>
+          <p>Full brand identity and 5-page corporate website for my own registered studio — 30-page brand document, color system, typography, and client onboarding suite.</p>
+          <div class="ptags"><span>HTML5</span><span>CSS3</span><span>Illustrator</span><span>Brand Design</span></div>
+          <div class="p-links">
+            <a href="https://outlink.co.tz" target="_blank" rel="noopener" class="p-link"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>outlink.co.tz</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CV / RESUME -->
+<section class="sec" id="cv">
+  <div class="wrap">
+    <div class="shd ap">
+      <span class="eyebrow">Resume</span>
+      <h2 class="s-h">My CV.</h2>
+      <p class="s-p">Education, experience, and the skills I bring to every project.</p>
+    </div>
+    <div class="cv-g">
+      <div class="ap sl">
+        <div class="tl-block">
+          <p class="tl-cat">Education</p>
+          <div class="tl">
+            <div class="tl-i">
+              <span class="tl-date">2023 — Present</span>
+              <h4>Bachelor in Computer Engineering</h4>
+              <span class="tl-org">Dar es Salaam Institute of Technology (DIT)</span>
+              <p>Currently in 2nd year — coursework spanning software engineering, embedded systems, networks, and database design.</p>
+            </div>
+            <div class="tl-i">
+              <span class="tl-date">2019 — 2022</span>
+              <h4>Advanced Certificate of Secondary Education</h4>
+              <span class="tl-org">PCM Combination</span>
+              <p>Physics, Chemistry, and Mathematics — foundation for engineering studies.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tl-block">
+          <p class="tl-cat">Experience</p>
+          <div class="tl">
+            <div class="tl-i">
+              <span class="tl-date">2024 — Present</span>
+              <h4>Founder & Lead Engineer</h4>
+              <span class="tl-org">Outlink Binary</span>
+              <p>Running a BRELA-registered creative technology studio — full-stack engineering and brand design for clients across Tanzania.</p>
+            </div>
+            <div class="tl-i">
+              <span class="tl-date">2022 — Present</span>
+              <h4>Freelance Software Engineer</h4>
+              <span class="tl-org">Independent</span>
+              <p>Delivered corporate websites, a rental platform demo, and brand identity systems for local businesses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-side ap sr">
+        <h4>Core Skills</h4>
+        <div class="cv-skills">
+          <span>React.js</span><span>Node.js</span><span>Express</span><span>Flutter</span>
+          <span>Dart</span><span>PostgreSQL</span><span>JavaScript</span><span>Python</span>
+          <span>Java</span><span>QGIS</span><span>UI/UX</span><span>Brand Design</span>
+        </div>
+        <a href="cv.html" target="_blank" rel="noopener" class="cv-dl">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+        <p class="cv-note">Opens a printable CV — save as PDF</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec pale" id="faq">
+  <div class="wrap">
+    <div class="shd c ap">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="s-h">Common questions.</h2>
+    </div>
+    <div class="faq-l ag">
+      <div class="fi">
+        <button class="fq" aria-expanded="false">Are you available for freelance?<span class="fq-arr"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="fa"><div class="fa-in">Yes — through Outlink Binary. I'm selective so each project gets the attention it deserves. Reach out and let's talk.</div></div>
+      </div>
+      <div class="fi">
+        <button class="fq" aria-expanded="false">What technologies do you work with?<span class="fq-arr"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="fa"><div class="fa-in">React.js and Node.js/Express for web, Flutter/Dart for mobile, PostgreSQL for databases. Also Python, Java, and design tools like Adobe Illustrator and Figma.</div></div>
+      </div>
+      <div class="fi">
+        <button class="fq" aria-expanded="false">How long does a project take?<span class="fq-arr"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="fa"><div class="fa-in">A corporate website: 1–2 weeks. A full-stack platform or brand identity: 4–8 weeks. You get a clear timeline upfront, and I stick to it.</div></div>
+      </div>
+      <div class="fi">
+        <button class="fq" aria-expanded="false">Do you work outside Dar es Salaam?<span class="fq-arr"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="fa"><div class="fa-in">Yes — I work remotely with clients across Tanzania. Communication and delivery are fully online, with in-person meetings available in Dar es Salaam.</div></div>
+      </div>
+      <div class="fi">
+        <button class="fq" aria-expanded="false">How do we get started?<span class="fq-arr"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="fa"><div class="fa-in">Send a message on WhatsApp or email hello@outlink.co.tz. I reply within 24 hours and we take it from there.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="c-panel ap">
+      <div class="c-inner">
+        <span class="eyebrow d" style="display:block;text-align:center;margin-bottom:14px;">Contact</span>
+        <h2 class="s-h d">Let's build<br>something.</h2>
+        <p class="s-p d" style="margin:12px auto 32px;">Open to freelance, collaboration, and engineering problems worth solving.</p>
+        <a href="mailto:hello@outlink.co.tz" class="c-email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          hello@outlink.co.tz
+        </a>
+        <div class="c-soc">
+          <a href="https://github.com" class="cs" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+          <a href="https://linkedin.com" class="cs" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://instagram.com" class="cs" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://wa.me/255757204843" class="cs" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+        <a href="https://wa.me/255757204843?text=Hi%20Mihayo%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." class="wa-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.2 4.4 4.5-1.2A10 10 0 1 0 12 2z"/></svg>
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap fw">
+    <p>© 2026 Mihayo · <a href="https://outlink.co.tz" target="_blank" rel="noopener">Outlink Binary</a></p>
+    <div class="fsoc">
+      <a href="https://github.com" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<button class="btt" id="btt" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+
+  /* ── theme toggle ─────────────────────────────────── */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('mihayo-theme');
+  if (saved === 'light') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme','dark');
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) { root.removeAttribute('data-theme'); localStorage.setItem('mihayo-theme','light'); }
+    else { root.setAttribute('data-theme','dark'); localStorage.setItem('mihayo-theme','dark'); }
+    syncDotField();
+  });
+
+  /* ── dot field background (reactive, dark mode only) ─ */
+  const dfCanvas = document.getElementById('dfCanvas');
+  const dfCtx = dfCanvas.getContext('2d');
+  const dfCfg = { dotRadius: 1.4, dotSpacing: 16, cursorRadius: 220, bulgeStrength: 55,
+                   gradientFrom: 'rgba(91,139,248,.4)', gradientTo: 'rgba(35,84,230,.14)' };
+  let dfDots = [], dfW = 0, dfH = 0, dfRaf = null, dfRunning = false;
+  const dfMouse = { x: -9999, y: -9999 };
+  const dfDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function dfResize() {
+    dfW = window.innerWidth; dfH = window.innerHeight;
+    dfCanvas.width = dfW * dfDpr; dfCanvas.height = dfH * dfDpr;
+    dfCanvas.style.width = dfW + 'px'; dfCanvas.style.height = dfH + 'px';
+    dfCtx.setTransform(dfDpr, 0, 0, dfDpr, 0, 0);
+    dfBuildDots();
+  }
+  function dfBuildDots() {
+    const step = dfCfg.dotRadius + dfCfg.dotSpacing;
+    const cols = Math.floor(dfW / step), rows = Math.floor(dfH / step);
+    const padX = (dfW % step) / 2, padY = (dfH % step) / 2;
+    dfDots = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ax = padX + c * step + step / 2, ay = padY + r * step + step / 2;
+      dfDots.push({ ax, ay, sx: ax, sy: ay });
+    }
+  }
+  function dfOnMove(e) { dfMouse.x = e.clientX; dfMouse.y = e.clientY; }
+  function dfTick() {
+    dfCtx.clearRect(0, 0, dfW, dfH);
+    const grad = dfCtx.createLinearGradient(0, 0, dfW, dfH);
+    grad.addColorStop(0, dfCfg.gradientFrom); grad.addColorStop(1, dfCfg.gradientTo);
+    dfCtx.fillStyle = grad;
+    const cr2 = dfCfg.cursorRadius * dfCfg.cursorRadius, rad = dfCfg.dotRadius / 2;
+    dfCtx.beginPath();
+    for (const d of dfDots) {
+      const dx = dfMouse.x - d.ax, dy = dfMouse.y - d.ay, distSq = dx * dx + dy * dy;
+      if (distSq < cr2) {
+        const dist = Math.sqrt(distSq);
+        const t = 1 - dist / dfCfg.cursorRadius;
+        const push = t * t * dfCfg.bulgeStrength;
+        const ang = Math.atan2(dy, dx);
+        d.sx += (d.ax - Math.cos(ang) * push - d.sx) * .15;
+        d.sy += (d.ay - Math.sin(ang) * push - d.sy) * .15;
+      } else {
+        d.sx += (d.ax - d.sx) * .1;
+        d.sy += (d.ay - d.sy) * .1;
+      }
+      dfCtx.moveTo(d.sx + rad, d.sy);
+      dfCtx.arc(d.sx, d.sy, rad, 0, Math.PI * 2);
+    }
+    dfCtx.fill();
+    dfRaf = requestAnimationFrame(dfTick);
+  }
+  function dfStart() {
+    if (dfRunning) return; dfRunning = true;
+    dfResize();
+    window.addEventListener('mousemove', dfOnMove, { passive: true });
+    window.addEventListener('resize', dfResize);
+    dfRaf = requestAnimationFrame(dfTick);
+  }
+  function dfStop() {
+    if (!dfRunning) return; dfRunning = false;
+    cancelAnimationFrame(dfRaf);
+    window.removeEventListener('mousemove', dfOnMove);
+    window.removeEventListener('resize', dfResize);
+    dfCtx.clearRect(0, 0, dfW, dfH);
+  }
+  function syncDotField() {
+    if (root.getAttribute('data-theme') === 'dark') dfStart(); else dfStop();
+  }
+  syncDotField();
+
+  /* ── smooth cursor ───────────────────────────────── */
+  const ring = document.getElementById('crR');
+  const dot  = document.getElementById('crD');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+  (function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+  const interactives = document.querySelectorAll('a,button,.vc,.sc,.pr,.fi');
+  interactives.forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hov'));
+  });
+  document.addEventListener('mousedown',()=>ring.classList.add('click'));
+  document.addEventListener('mouseup',()=>ring.classList.remove('click'));
+
+  /* ── nav ─────────────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  const onScroll = ()=>{
+    nav.classList.toggle('stuck',window.scrollY>40);
+    btt.classList.toggle('show',window.scrollY>600);
+    // active link
+    const secs=[...document.querySelectorAll('section[id]')];
+    const nas=document.querySelectorAll('.nl a');
+    let cur='';
+    secs.forEach(s=>{if(window.scrollY>=s.offsetTop-110)cur=s.id;});
+    nas.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ── mobile menu ─────────────────────────────────── */
+  const mob=document.getElementById('mobm');
+  const bgrBtn=document.getElementById('bgr');
+  bgrBtn.addEventListener('click',()=>{mob.classList.add('open');bgrBtn.classList.add('hide');document.body.style.overflow='hidden';});
+  document.getElementById('mobx').addEventListener('click',()=>{mob.classList.remove('open');bgrBtn.classList.remove('hide');document.body.style.overflow='';});
+  mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');bgrBtn.classList.remove('hide');document.body.style.overflow='';}));
+
+  /* ── scroll reveal ───────────────────────────────── */
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+  },{threshold:.1});
+  document.querySelectorAll('.ap,.ag,.sl,.sr').forEach(el=>obs.observe(el));
+
+  /* ── hero photo tilt ─────────────────────────────── */
+  const photoWrap = document.querySelector('.photo-wrap');
+  const photoBox = document.querySelector('.photo-box');
+  if (photoWrap && photoBox) {
+    photoWrap.addEventListener('mousemove', e => {
+      const r = photoWrap.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      photoBox.style.transform = `rotateY(${px*10}deg) rotateX(${-py*10}deg)`;
+    });
+    photoWrap.addEventListener('mouseleave', () => { photoBox.style.transform = ''; });
+  }
+
+  /* ── service card cursor glow ────────────────────── */
+  document.querySelectorAll('.sc').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--gx',(e.clientX-r.left)+'px');
+      card.style.setProperty('--gy',(e.clientY-r.top)+'px');
+    });
+  });
+
+  /* ── FAQ ─────────────────────────────────────────── */
+  document.querySelectorAll('.fi').forEach(item=>{
+    const q=item.querySelector('.fq'),a=item.querySelector('.fa');
+    q.addEventListener('click',()=>{
+      const open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open);
+      a.style.maxHeight=open?a.scrollHeight+'px':'0';
+      document.querySelectorAll('.fi').forEach(o=>{
+        if(o!==item){
+          o.classList.remove('open');
+          o.querySelector('.fq').setAttribute('aria-expanded','false');
+          o.querySelector('.fa').style.maxHeight='0';
+        }
+      });
+    });
+  });
+
+  /* ── back to top ─────────────────────────────────── */
+  const btt=document.getElementById('btt');
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+})();
+</script>
+</body>
+</html>
